@@ -1,5 +1,6 @@
 (() => {
   const film = '/films/time-difference/index.html'
+  const perfume = '/projects/fairy-tale-by-me/'
   let active
   let timer
 
@@ -41,15 +42,15 @@
   window.addEventListener('project-film-leaving', start)
   window.addEventListener('project-progress-reset', reset)
   window.addEventListener('pagehide', reset)
-  if (location.pathname === film && document.referrer) {
+  if ((location.pathname === film || location.pathname === perfume) && document.referrer) {
     const from = new URL(document.referrer)
     if (from.origin === location.origin && ['/', '/observation/index.html'].includes(from.pathname)) {
-      trackCover('.stage-base, .stage-overlay, .stage-foreground')
+      trackCover(location.pathname === perfume ? '#perfume-entry-cover' : '.stage-base, .stage-overlay, .stage-foreground')
     }
   }
   document.addEventListener('click', event => {
     const link = event.target.closest?.('a[href]')
-    if (location.pathname === '/' && link?.origin === location.origin && link.pathname === film &&
+    if (location.pathname === '/' && link?.origin === location.origin && (link.pathname === film || link.pathname === perfume) &&
         !event.defaultPrevented && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey &&
         event.button === 0 && !link.target) start()
   })

@@ -9,6 +9,9 @@
   const featureDialog = document.getElementById('feature-dialog');
   const feature = document.getElementById('feature-player');
   const featureError = document.getElementById('feature-error');
+  const featureLoading = document.getElementById('feature-loading');
+  const trailerFiles = [trailer, ...trailer.querySelectorAll('source')].filter(node => node.hasAttribute('src'))
+    .map(node => ({ node, src: node.getAttribute('src') }));
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   let inView = true;
   let manualPlayback = false;
@@ -16,6 +19,13 @@
   let tapTimer = 0;
   let lastPoint;
   let stream = null;
+  let trailerPosition = 0;
+  let trailerDetached = false;
+  let playbackId = 0;
+  let playingMode = '';
+  let attemptedModes = new Set();
+  let hlsLibrary;
+  let statusTimer = 0;
 
   function alignStage() {
     world.style.setProperty('--scene-scale', String(world.getBoundingClientRect().width / 1894));
@@ -25,11 +35,20 @@
   if ('ResizeObserver' in window) new ResizeObserver(alignStage).observe(world);
   else window.addEventListener('resize', alignStage);
 
+  function restoreTrailer() {
+    if (!trailerDetached) return;
+    trailerDetached = false;
+    for (const { node, src } of trailerFiles) node.setAttribute('src', src);
+    if (trailerPosition > 0) trailer.preload = 'metadata';
+    trailer.load();
+    if (trailerPosition > 0) trailer.currentTime = trailerPosition;
+  }
   function syncTrailer() {
     if (!wantsTrailer || document.hidden || !inView || featureDialog.open) {
       trailer.pause();
       return;
     }
+    restoreTrailer();
     if (trailer.error) trailer.load();
     trailer.play().catch(error => {
       if (error.name !== 'AbortError' && error.name !== 'NotAllowedError') trailerError.hidden = false;
@@ -52,7 +71,17 @@
     syncTrailer();
   }
 
+  function setBuffering(waiting) {
+    clearTimeout(statusTimer);
+    if (!featureLoading) return;
+    if (waiting) {
+      statusTimer = setTimeout(() => { featureLoading.hidden = false; }, 350);
+    } else featureLoading.hidden = true;
+  }
   function releaseFeature() {
+    playbackId++;
+    playingMode = '';
+    setBuffering(false);
     feature.pause();
     if (stream) {
       stream.destroy();
@@ -61,26 +90,66 @@
     feature.removeAttribute('src');
     feature.load();
   }
-  function startFeature() {
-    releaseFeature();
-    featureError.hidden = true;
-    const playlist = feature.dataset.playlist;
-    if (feature.canPlayType('application/vnd.apple.mpegurl')) {
-      feature.src = playlist;
-    } else if (window.Hls && Hls.isSupported()) {
-      stream = new Hls();
-      stream.on(Hls.Events.ERROR, (_event, data) => {
-        if (data.fatal && featureDialog.open) featureError.hidden = false;
-      });
-      stream.loadSource(playlist);
-      stream.attachMedia(feature);
-    } else {
-      featureError.hidden = false;
-      return;
-    }
-    feature.play().catch(error => {
-      if (featureDialog.open && error.name !== 'NotAllowedError' && error.name !== 'AbortError') featureError.hidden = false;
+  function loadHlsLibrary() {
+    if (window.Hls) return Promise.resolve(window.Hls);
+    if (!hlsLibrary) hlsLibrary = new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = './vendor/hls-js-1.7.4/hls.light.min.js';
+      script.onload = () => resolve(window.Hls);
+      script.onerror = () => { script.remove(); hlsLibrary = null; reject(new Error('HLS')); };
+      document.head.append(script);
     });
+    return hlsLibrary;
+  }
+  function prefersAdaptive() {
+    const network = navigator.connection;
+    return network && (network.saveData || ['slow-2g', '2g', '3g'].includes(network.effectiveType) ||
+      (network.downlink > 0 && network.downlink < 1.5));
+  }
+  function recoverFeature() {
+    if (!featureDialog.open || !playingMode) return;
+    const other = playingMode === 'file' ? 'adaptive' : 'file';
+    if (!attemptedModes.has(other)) {
+      playFeature(other, feature.currentTime);
+    } else {
+      setBuffering(false);
+      featureError.hidden = false;
+    }
+  }
+  function playFeature(mode, resumeAt = 0) {
+    releaseFeature();
+    const id = playbackId;
+    playingMode = mode;
+    attemptedModes.add(mode);
+    featureError.hidden = true;
+    setBuffering(true);
+    function play() {
+      if (id !== playbackId || !featureDialog.open) return;
+      if (resumeAt > 0) feature.currentTime = resumeAt;
+      feature.play().catch(error => {
+        if (id !== playbackId || !featureDialog.open) return;
+        if (error.name === 'NotAllowedError') setBuffering(false);
+        else if (error.name !== 'AbortError') recoverFeature();
+      });
+    }
+    if (mode === 'file' || feature.canPlayType('application/vnd.apple.mpegurl')) {
+      feature.src = mode === 'file' ? feature.dataset.file : feature.dataset.playlist;
+      play();
+    } else loadHlsLibrary().then(Hls => {
+      if (id !== playbackId || !featureDialog.open) return;
+      if (!Hls?.isSupported()) { recoverFeature(); return; }
+      stream = new Hls({ startLevel: 0, capLevelToPlayerSize: true, startPosition: resumeAt });
+      stream.on(Hls.Events.ERROR, (_event, data) => {
+        if (id === playbackId && data.fatal) recoverFeature();
+      });
+      stream.on(Hls.Events.MEDIA_ATTACHED, play);
+      stream.loadSource(feature.dataset.playlist);
+      stream.attachMedia(feature);
+    }).catch(() => { if (id === playbackId) recoverFeature(); });
+  }
+  function startFeature() {
+    attemptedModes = new Set();
+    playFeature(prefersAdaptive() ? 'adaptive' : 'file');
   }
   function clearTap() {
     window.clearTimeout(tapTimer);
@@ -90,6 +159,13 @@
     clearTap();
     if (featureDialog.open) return;
     trailer.pause();
+    // pause() alone allows a browser to keep downloading the trailer behind the film.
+    if (!trailerDetached) {
+      trailerPosition = trailer.currentTime;
+      trailerDetached = true;
+      for (const { node } of trailerFiles) node.removeAttribute('src');
+      trailer.load();
+    }
     featureDialog.showModal();
     startFeature();
   }
@@ -131,15 +207,18 @@
   featureDialog.addEventListener('close', () => {
     if (featureDialog.open) return;
     releaseFeature();
+    if (!wantsTrailer && trailerPosition > 0) restoreTrailer();
     syncTrailer();
   });
-  feature.addEventListener('playing', () => { featureError.hidden = true; });
-  feature.addEventListener('error', () => { if (featureDialog.open && feature.currentSrc) featureError.hidden = false; });
+  feature.addEventListener('playing', () => { setBuffering(false); featureError.hidden = true; });
+  feature.addEventListener('waiting', () => { if (featureDialog.open && !feature.paused) setBuffering(true); });
+  feature.addEventListener('pause', () => setBuffering(false));
+  feature.addEventListener('error', () => { if (feature.error && feature.currentSrc) recoverFeature(); });
   trailer.addEventListener('play', showPlaybackState);
   trailer.addEventListener('pause', showPlaybackState);
   trailer.addEventListener('ended', () => { wantsTrailer = false; showPlaybackState(); });
   trailer.addEventListener('playing', () => { trailerError.hidden = true; });
-  trailer.addEventListener('error', () => { trailerError.hidden = false; });
+  trailer.addEventListener('error', () => { if (!trailerDetached && trailer.error) trailerError.hidden = false; });
   reducedMotion.addEventListener('change', () => {
     if (!manualPlayback) wantsTrailer = !reducedMotion.matches;
     syncTrailer();

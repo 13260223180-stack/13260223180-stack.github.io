@@ -3,9 +3,9 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#eaf1f5">
   <title>时间差 ΔT · 电影作品集</title><meta name="description" content="观看 AI 微电影《时间差》的一分钟混剪与完整正片，从五个场景了解天映设定、双层合成和全流程制作。">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23eaf2f7'/%3E%3Cpath d='M5 46L19 15l14 31zm26-29h26m-13 0v30' stroke='%23193248' stroke-width='3' fill='none'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="./atlas.css"><link rel="stylesheet" href="./film.css?v=2d845633">
+  <link rel="stylesheet" href="./atlas.css"><link rel="stylesheet" href="./film.css?v=66f11e99">
   <link rel="stylesheet" href="/assets/project-progress.css"><script defer src="/assets/project-progress.js"></script>
-  <script src="./atlas.js" defer></script><script src="./vendor/hls-js-1.7.4/hls.light.min.js" defer></script><script src="./film.js?v=3b15cde8" defer></script>
+  <script src="./atlas.js" defer></script><script src="./film.js?v=85a8a215" defer></script>
   <link rel="stylesheet" href="./content-guides.css?v=a96ea820">
   <link rel="stylesheet" href="./process-guides.css?v=2460b39f">
   <link rel="stylesheet" href="./portfolio-nav.css">
@@ -37,8 +37,8 @@
         </g>
       </svg>
       <div class="stage-plane">
-        <video id="trailer" muted loop playsinline controls preload="metadata" poster="./film-media/poster.jpg" aria-label="《时间差》一分钟混剪"><source src="./film-media/trailer.mp4" type="video/mp4"></video>
-        <img class="stage-overlay" src="./film-media/stage-overlay.png" alt="" aria-hidden="true">
+        <video id="trailer" muted loop playsinline controls preload="none" poster="./film-media/stage-poster.webp" src="./film-media/trailer-stage.mp4" aria-label="《时间差》一分钟混剪"></video>
+        <img class="stage-overlay" src="./film-media/stage-overlay.webp" alt="" aria-hidden="true">
         <button hidden type="button" class="screen-surface" aria-label="播放混剪" aria-describedby="screen-help" aria-keyshortcuts="Shift+Enter"></button>
       </div>
       <img class="stage-foreground" src="./film-media/stage-foreground.webp" alt="" aria-hidden="true">
@@ -58,7 +58,7 @@
     </div></div></div></div>
     <figcaption>
       <span class="sr-only" id="screen-help">单击银幕暂停或播放混剪。双击、轻点两下或按 Shift + Enter 观看正片。</span>
-      <noscript><a href="./film-media/feature/index.m3u8">观看《时间差》正片</a></noscript>
+      <noscript><a href="./film-media/feature/time-difference.mp4">观看《时间差》正片</a></noscript>
       <p class="film-error" hidden>混剪暂未能播放。<a href="./film-media/trailer.mp4">打开混剪</a></p>
     </figcaption>
   </figure>
@@ -158,7 +158,7 @@
 <div><dt>镜头数</dt><dd>115 个主线摄影镜头（按分镜统计）</dd></div>
 <div><dt>制作工具</dt><dd>AI 视频生成、Blender、After Effects、Premiere Pro、Python、FFmpeg 与超分工具</dd></div>
 </dl></section>
-<section id="ending" class="film-section ending" aria-labelledby="ending-title"><div class="ending-inner"><header class="section-label"><h2 id="ending-title">尾声</h2></header><blockquote>当天空再也给不出答案，<br>人们终于可以把目光放回彼此身上，<br>继续往前走。</blockquote>
+<section id="ending" class="film-section ending" aria-labelledby="ending-title"><div class="ending-backdrop" aria-hidden="true"><img src="./film-media/scene-bus.jpg" width="1280" height="720" loading="lazy" decoding="async" alt=""></div><div class="ending-inner"><header class="section-label"><h2 id="ending-title">尾声</h2></header><blockquote>当天空再也给不出答案，<br>人们终于可以把目光放回彼此身上，<br>继续往前走。</blockquote>
   <footer><span>ΔT <i>/</i> 时间差</span><nav class="portfolio-footer-links" aria-label="作品导航"><a href="#screening">返回片头 ↑</a><a href="/#works">返回作品集</a></nav></footer></div></section>
 <nav aria-label="下一个作品">
   <a class="portfolio-next-film" href="/projects/fairy-tale-by-me">
@@ -173,10 +173,10 @@
 </nav>
 </main>
 <dialog id="feature-dialog" aria-labelledby="feature-title">
-  <div class="feature-heading"><h2 id="feature-title">时间差 <span>正片</span></h2><button type="button" id="close-feature" aria-label="关闭正片">×</button></div>
-  <video id="feature-player" data-playlist="./film-media/feature/index.m3u8" controls playsinline preload="none" aria-label="《时间差》完整影片"></video>
+  <div class="feature-heading"><h2 id="feature-title">时间差 <span>正片</span></h2><span id="feature-loading" role="status" hidden>正在缓冲…</span><button type="button" id="close-feature" aria-label="关闭正片">×</button></div>
+  <video id="feature-player" data-playlist="./film-media/feature/adaptive.m3u8" data-file="./film-media/feature/time-difference.mp4" controls playsinline preload="none" aria-label="《时间差》完整影片"></video>
   <p id="feature-error" hidden role="alert">正片暂未能加载。<button id="retry-feature" type="button">重新播放</button></p>
 </dialog>
-<dialog id="still-dialog" aria-labelledby="still-title"><div class="lightbox"><div class="lightbox-head"><button type="button" id="close-still" aria-label="关闭剧照">×</button></div><img id="still-image" src="./film-media/scene-reunion.jpg" loading="lazy" alt="广场重逢剧照"><div class="lightbox-foot"><div aria-live="polite"><h2 id="still-title"></h2><p id="still-description"></p></div><div class="lightbox-arrows"><button type="button" data-still="-1" aria-label="上一张剧照">←</button><button type="button" data-still="1" aria-label="下一张剧照">→</button></div></div></div></dialog>
+<dialog id="still-dialog" aria-labelledby="still-title"><div class="lightbox"><div class="lightbox-head"><button type="button" id="close-still" aria-label="关闭剧照">×</button></div><img id="still-image" alt="剧照"><div class="lightbox-foot"><div aria-live="polite"><h2 id="still-title"></h2><p id="still-description"></p></div><div class="lightbox-arrows"><button type="button" data-still="-1" aria-label="上一张剧照">←</button><button type="button" data-still="1" aria-label="下一张剧照">→</button></div></div></div></dialog>
 </body></html>
 

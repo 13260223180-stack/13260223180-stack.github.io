@@ -1,4 +1,4 @@
-@font-face{font-family:Manrope;src:url(../fonts/Manrope-Variable.ttf)}
+@font-face{font-family:Manrope;src:url(../fonts/Manrope-Variable.woff2) format('woff2');font-display:swap}
 :root{
   color-scheme:dark;
   --paper:#060708; --ink:#f7e6d3; --orange:#ff9748; --copper:#d28149; --signal-blue:#73b5ff; --soft:#c5a68b; --line:#68432d;

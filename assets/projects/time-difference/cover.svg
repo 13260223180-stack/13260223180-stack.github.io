@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" fill="none">
+  <title>ΔT 时间差 · 双层城市构图示意</title>
+  <desc>蓝灰色的现实城市与倒置的天映城市，在一条暖色时间线上相遇。此图为项目排版示意，非正式影片画面。</desc>
+  <defs>
+    <linearGradient id="night" x1="160" y1="720" x2="1490" y2="40" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#080D11"/>
+      <stop offset=".5" stop-color="#101B23"/>
+      <stop offset="1" stop-color="#26363F"/>
+    </linearGradient>
+    <linearGradient id="building" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#23343C"/>
+      <stop offset="1" stop-color="#10191F"/>
+    </linearGradient>
+    <linearGradient id="mist" x1="0" y1="200" x2="0" y2="660" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#A1B6BD" stop-opacity="0"/>
+      <stop offset=".47" stop-color="#9AAFB7" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#6B838F" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="leftQuiet" x1="0" y1="450" x2="1180" y2="450" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#080D11"/>
+      <stop offset=".36" stop-color="#080D11" stop-opacity=".94"/>
+      <stop offset=".68" stop-color="#080D11" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#080D11" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="timeLine" x1="560" y1="455" x2="1600" y2="455" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#CA9871" stop-opacity="0"/>
+      <stop offset=".3" stop-color="#C9966E" stop-opacity=".4"/>
+      <stop offset=".68" stop-color="#E2BB97" stop-opacity=".83"/>
+      <stop offset="1" stop-color="#BC8156" stop-opacity=".16"/>
+    </linearGradient>
+    <linearGradient id="glint" x1="1010" y1="455" x2="1330" y2="455" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F4E4D1" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#F4E4D1" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#F4E4D1" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="windows" width="22" height="25" patternUnits="userSpaceOnUse">
+      <path d="M4 2h10v17H4z" stroke="#8B9FA7" stroke-opacity=".15" stroke-width=".65"/>
+      <path d="M4 13h10M9 2v17" stroke="#8B9FA7" stroke-opacity=".09" stroke-width=".6"/>
+    </pattern>
+    <pattern id="ribbons" width="11" height="22" patternUnits="userSpaceOnUse">
+      <path d="M0 0h11M5.5 0v22" stroke="#99ADB5" stroke-opacity=".18" stroke-width=".65"/>
+    </pattern>
+    <filter id="soften"><feGaussianBlur stdDeviation="1.4"/></filter>
+    <filter id="halo"><feGaussianBlur stdDeviation="9"/></filter>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".78" numOctaves="3" seed="23" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <!-- Architectural study: shared silhouettes keep both time layers aligned. -->
+    <g id="city" stroke-linejoin="round">
+      <g opacity=".46" fill="#1C2A32" stroke="#718994" stroke-width=".8">
+        <path d="M616 900V737h56v-43h73v206z"/>
+        <path d="M722 900V642h84v-30h34v288z"/>
+        <path d="M1377 900V612h66v-39h62v327z"/>
+        <path d="M1500 900V686h100v214z"/>
+        <path d="M632 756h96M632 778h96M632 800h96M632 822h96M632 844h96M742 662h80M742 684h80M742 706h80M1392 636h91M1392 659h91M1392 682h91M1520 710h80M1520 733h80" opacity=".45"/>
+      </g>
+      <g>
+        <path d="M813 900V637l26-17 105 5v275z" fill="#0F1A20" stroke="#718791" stroke-opacity=".56"/>
+        <path d="M839 620v280h105V625z" fill="url(#building)"/>
+        <path d="M839 638h105v262H839z" fill="url(#windows)"/>
+        <path d="M839 620v280M813 637l26 4h105M853 625v275M927 626v274" stroke="#9AADAF" stroke-opacity=".3" stroke-width=".7"/>
+        <path d="M813 653l26 7M813 678l26 7M813 703l26 7M813 728l26 7M813 753l26 7M813 778l26 7M813 803l26 7M813 828l26 7M813 853l26 7" stroke="#718791" stroke-opacity=".22" stroke-width=".7"/>
+      </g>
+      <g>
+        <path d="M956 900V582l42-29 162 11v336z" fill="#0F1A20" stroke="#91A5AC" stroke-opacity=".55"/>
+        <path d="M998 553l162 11v336H998z" fill="url(#building)"/>
+        <path d="M1009 578h139v322h-139z" fill="url(#ribbons)"/>
+        <path d="M998 553v347M956 582l42 6 162-4M1009 568v332M1148 573v327M1009 704h139M1009 795h139" stroke="#A2B4BA" stroke-opacity=".29" stroke-width=".7"/>
+        <path d="M956 608l42 7M956 635l42 7M956 662l42 7M956 689l42 7M956 716l42 7M956 743l42 7M956 770l42 7M956 797l42 7M956 824l42 7M956 851l42 7" stroke="#718791" stroke-opacity=".2" stroke-width=".7"/>
+        <path d="M1021 728h10M1065 816h10M1109 618h10M1087 750h10" stroke="#D3BE98" stroke-opacity=".5" stroke-width="2"/>
+      </g>
+      <g>
+        <path d="M1181 900V524l31-28 161 20v384z" fill="#111B22" stroke="#A0B0B7" stroke-opacity=".6"/>
+        <path d="M1212 496l161 20v384h-161z" fill="url(#building)"/>
+        <path d="M1221 535h142v365h-142z" fill="url(#windows)"/>
+        <path d="M1212 496v404M1181 524l31 8h161M1221 512v388M1363 529v371M1232 503v24M1254 506v21M1276 509v18M1298 511v16M1320 514v13M1342 517v10" stroke="#B3C3C7" stroke-opacity=".35" stroke-width=".7"/>
+        <path d="M1181 549l31 8M1181 574l31 8M1181 599l31 8M1181 624l31 8M1181 649l31 8M1181 674l31 8M1181 699l31 8M1181 724l31 8M1181 749l31 8M1181 774l31 8M1181 799l31 8M1181 824l31 8M1181 849l31 8" stroke="#8298A2" stroke-opacity=".25" stroke-width=".7"/>
+        <path d="M1258 625h9M1324 750h9M1280 825h9M1236 775h9" stroke="#D3BE98" stroke-opacity=".6" stroke-width="2"/>
+        <path d="M1289 501v-22M1286 479h6" stroke="#ADBDC3" stroke-opacity=".38" stroke-width=".8"/>
+      </g>
+      <g>
+        <path d="M1425 900V673l29-17 146 3v241z" fill="#101B21" stroke="#7D929B" stroke-opacity=".49"/>
+        <path d="M1454 656v244h146V659z" fill="url(#building)"/>
+        <path d="M1464 681h136v219h-136z" fill="url(#ribbons)"/>
+        <path d="M1454 656v244M1425 673l29 7h146M1464 666v234M1498 666v234M1531 666v234M1564 666v234" stroke="#8298A2" stroke-opacity=".25" stroke-width=".7"/>
+      </g>
+    </g>
+  </defs>
+
+  <path fill="url(#night)" d="M0 0h1600v900H0z"/>
+  <g opacity=".17" filter="url(#soften)" transform="translate(-112 70)">
+    <use href="#city"/>
+  </g>
+  <!-- B: suspended, inverted time-state. The slight offset is intentional. -->
+  <g transform="translate(35 920) scale(1 -1)" opacity=".57">
+    <use href="#city"/>
+  </g>
+  <path fill="url(#mist)" d="M510 180h1090v520H510z"/>
+  <!-- A: present-day street and its architectural envelope. -->
+  <use href="#city"/>
+  <g stroke="#768E9A" stroke-opacity=".12" stroke-width=".7">
+    <path d="M1180 471L470 900M1180 471L775 900M1180 471L1060 900M1180 471L1380 900M1180 471L1600 789"/>
+    <path d="M829 683h662M763 735h797M690 795h910M590 872h1010"/>
+  </g>
+  <path fill="url(#leftQuiet)" d="M0 0h1600v900H0z"/>
+  <path d="M535 455h1065" stroke="url(#timeLine)" stroke-width=".85"/>
+  <path d="M1010 455h320" stroke="url(#glint)" stroke-width="9" opacity=".32" filter="url(#halo)"/>
+  <path d="M1070 455h210" stroke="url(#glint)" stroke-width="1.4"/>
+  <g stroke="#C1B6A2" stroke-width=".7" opacity=".4">
+    <path d="M923 451v8M1008 452v6M1093 451v8M1178 449v12M1263 451v8M1348 452v6M1433 451v8M1518 452v6"/>
+    <path d="M1528 62h14v14M1528 837h14v-14"/>
+  </g>
+  <path fill="#B8C8CE" opacity=".045" filter="url(#grain)" d="M0 0h1600v900H0z"/>
+  <text x="1542" y="865" fill="#8A9A9E" opacity=".6" font-family="monospace" font-size="9" letter-spacing="2" text-anchor="end">SPATIAL STUDY / A + B</text>
+</svg>

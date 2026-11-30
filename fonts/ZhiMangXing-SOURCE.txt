@@ -1,0 +1,10 @@
+Font family: Zhi Mang Xing
+Style: Regular, weight 400
+Local subset: ZhiMangXing-Invitation.woff2 (2,468 bytes)
+Included text: 一封童话邀请
+Unicode range: U+4E00, U+5C01, U+7AE5, U+8BDD, U+8BF7, U+9080
+License: SIL Open Font License 1.1; see ZhiMangXing-OFL.txt
+Official repository: https://github.com/google/fonts/tree/main/ofl/zhimangxing
+Subset supplied by the official Google Fonts CSS API:
+https://fonts.googleapis.com/css2?family=Zhi+Mang+Xing&text=%E4%B8%80%E5%B0%81%E7%AB%A5%E8%AF%9D%E9%82%80%E8%AF%B7&display=swap
+The TrueType subset is retained as ZhiMangXing-Invitation.ttf.

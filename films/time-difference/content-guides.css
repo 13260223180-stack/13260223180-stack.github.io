@@ -1,0 +1,165 @@
+:root {
+  --guide-accent: #087ba4;
+  --guide-text: #075b7c;
+  --guide-ink: #064760;
+  --guide-rule: #40829c;
+  --guide-faint: rgb(8 123 164 / 24%);
+  --film-ink: var(--guide-ink);
+  --film-muted: var(--guide-text);
+}
+
+.atlas-nav-shell {
+  --nav-ink: #072f41;
+  border-bottom: 0;
+  margin-bottom: calc(0px - var(--atlas-nav-height));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 52%);
+}
+.atlas-nav-shell::after { content: none; }
+
+/* The rule and page count start below the dateline in the inscription sprite. */
+#projection .stage-ink-sw {
+  --y: -68;
+  --h: 54;
+}
+
+.reading p, .idea-grid p, .scene p, .visual-notes p, .step p,
+.echo-callout p, .lightbox-foot p {
+  color: var(--guide-text);
+}
+.comparison figcaption b, .ending blockquote { color: var(--guide-ink); }
+
+.film-section .section-label h2 {
+  --plus-size: clamp(20px, 1.75vw, 26px);
+  position: relative;
+  padding-inline-start: calc(var(--plus-size) + .38em);
+}
+.film-section .section-label h2::before {
+  content: "";
+  position: absolute;
+  width: var(--plus-size);
+  height: var(--plus-size);
+  inset-inline-start: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  background: linear-gradient(var(--guide-accent),var(--guide-accent)) center / 100% 2.5px no-repeat,
+              linear-gradient(var(--guide-accent),var(--guide-accent)) center / 2.5px 100% no-repeat;
+  pointer-events: none;
+}
+
+#synopsis .reading { position: relative; }
+#synopsis .reading::before {
+  content: "";
+  position: absolute;
+  left: -21px;
+  top: .68em;
+  width: 3px;
+  height: 46px;
+  background: radial-gradient(circle, var(--guide-accent) 1px, transparent 1.35px) center top / 3px 8px repeat-y;
+}
+
+/* The rule starts beside each idea. The short printed bars establish a reading direction. */
+#ideas .idea-grid article { position: relative; }
+#ideas .idea-grid article::before {
+  content: "";
+  position: absolute;
+  width: 26px;
+  height: 3px;
+  left: 0;
+  top: -2px;
+  background: var(--guide-accent);
+}
+#ideas .idea-grid article:nth-child(2)::before { width: 16px; }
+#ideas .idea-grid article:nth-child(3)::before { width: 8px; }
+
+/* Registration marks sit at the upper left of the selected stills. */
+#scenes .scene-grid {
+  gap: clamp(52px, 5.6vw, 88px) clamp(32px, 4.8vw, 64px);
+}
+.still-mount { position: relative; isolation: isolate; }
+#scenes .scene-open { z-index: 1; }
+#scenes .scene:is(:first-child, :nth-child(4)) .still-mount::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  top: -5px;
+  left: -5px;
+  width: 16px;
+  height: 16px;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--guide-ink), var(--guide-ink)) left top 4px / 11px 1px,
+    linear-gradient(var(--guide-ink), var(--guide-ink)) left 4px top / 1px 11px;
+  background-repeat: no-repeat;
+}
+
+/* A thin, open corner marks the A/B image without enclosing or covering either layer. */
+#visual .comparison { position: relative; }
+#visual .comparison::before {
+  content: "";
+  position: absolute;
+  width: 36px;
+  height: 24px;
+  top: -6px;
+  left: -6px;
+  border-top: 1px solid var(--guide-rule);
+  border-left: 1px solid var(--guide-rule);
+  pointer-events: none;
+}
+#visual .comparison::after {
+  content: "";
+  position: absolute;
+  top: -7px;
+  right: -4px;
+  width: 5px;
+  height: 5px;
+  background: var(--guide-ink);
+  pointer-events: none;
+}
+.echo-callout {
+  display: grid;
+  grid-template-columns: minmax(295px, .95fr) minmax(0, 1.15fr);
+  align-items: center;
+  column-gap: clamp(28px, 5vw, 82px);
+  width: min(100%, 1040px);
+  margin: 0 auto clamp(32px, 4.6vw, 72px);
+  padding-block: 0 clamp(22px, 2.5vw, 40px);
+  border-bottom: 1px solid var(--guide-faint);
+}
+.echo-callout img {
+  display: block;
+  width: min(100%, 394px);
+  height: auto;
+  justify-self: center;
+}
+.echo-callout h3 { margin: 0; font: 500 clamp(20px, 1.75vw, 28px)/1.4 var(--song); }
+.echo-callout p { margin: 10px 0 0; font: 400 clamp(14px, 1.02vw, 17px)/1.92 var(--ui); }
+#visual .visual-notes { grid-template-columns: repeat(2, minmax(0,1fr)); }
+#specs .specs dt { display: flex; align-items: baseline; column-gap: 8px; }
+#specs .specs dt::before {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  flex: none;
+  border: 1px solid var(--guide-rule);
+  transform: translateY(-2px);
+}
+#specs .specs > div:first-child dt::before { background: var(--guide-accent); border-color: var(--guide-accent); }
+
+@media (max-width: 760px) {
+  #scenes .scene-grid { gap: clamp(44px, 8vw, 52px) 0; }
+  .atlas-nav-shell #section-navigation.open { border-bottom: 0; box-shadow: none; }
+  #section-navigation.open a:last-child { border-bottom: 0; }
+  #synopsis .reading::before { left: -11px; width: 2px; height: 32px; }
+  .echo-callout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 17px;
+    margin-bottom: 24px;
+    padding-bottom: 24px;
+  }
+  .echo-callout img { width: min(100%, 352px); justify-self: start; }
+  #visual .visual-notes { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 370px) {
+  #scenes .spread { column-gap: 6px; }
+}

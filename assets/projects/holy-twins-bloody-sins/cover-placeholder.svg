@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750" role="img" aria-labelledby="title desc">
+  <title id="title">Holy Twins, Bloody Sins — 项目档案封面</title>
+  <desc id="desc">为作品集目录设计的片名字卡，非正式海报。</desc>
+  <defs>
+    <linearGradient id="ink" x2="1" y2=".6" gradientUnits="objectBoundingBox">
+      <stop stop-color="#17110f"/><stop offset=".56" stop-color="#2a1514"/><stop offset="1" stop-color="#321c19"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#ink)" d="M0 0h1200v750H0z"/>
+  <g fill="#512c26" font-family="Georgia, 'Times New Roman', serif" text-anchor="middle">
+    <text x="998" y="645" font-size="690" opacity=".72">Ⅱ</text>
+  </g>
+  <g fill="none" stroke="#cb8567">
+    <path opacity=".44" d="M55 99h1090M55 628h1090"/>
+    <path d="M55 99h49M1096 628h49"/>
+  </g>
+  <g font-family="Arial, 'Microsoft YaHei', sans-serif" fill="#e4ac88">
+    <text x="56" y="71" font-size="19" letter-spacing="3">AQ   /   SCREEN ARCHIVE</text>
+    <text x="1143" y="71" text-anchor="end" font-size="19" letter-spacing="3">NO. 03</text>
+    <text x="60" y="239" font-size="19" letter-spacing="3">海外商业 AI 短剧</text>
+    <text x="56" y="684" font-size="20" letter-spacing="2">档案封面 · 非正式海报</text>
+    <text x="1143" y="684" text-anchor="end" font-size="20" letter-spacing="2">JoyReels   /   英文发行</text>
+  </g>
+  <g fill="#f1e3d4" font-family="Georgia, 'Times New Roman', serif">
+    <text x="56" y="382" font-size="126" letter-spacing="-5">Holy Twins,</text>
+    <text x="54" y="513" font-size="130" letter-spacing="-5" font-style="italic">Bloody Sins</text>
+  </g>
+</svg>

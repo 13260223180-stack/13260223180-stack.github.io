@@ -1,0 +1,29 @@
+#process .process-list .step-heading > span {
+  color: var(--guide-text);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 561px) {
+  #process .process-list .step:nth-child(even) .step-copy {
+    justify-self: end;
+    width: 100%;
+  }
+}
+
+@media (max-width: 560px) {
+  #process .process-list .step figcaption {
+    position: relative;
+    padding-inline-start: 21px;
+  }
+
+  #process .process-list .step figcaption::before {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    inset-inline-start: 7px;
+    top: -3px;
+    bottom: -12px;
+    width: 3px;
+    background: radial-gradient(circle at center, var(--guide-rule) 1px, transparent 1.4px) center top / 3px 5px repeat-y;
+  }
+}

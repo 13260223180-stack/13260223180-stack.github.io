@@ -1,0 +1,70 @@
+.portfolio-next-film {
+  --card-gutter: clamp(24px, 5vw, 82px);
+  --card-ui: "Microsoft YaHei UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --card-serif: "Source Han Serif SC", "Noto Serif CJK SC", "Songti SC", "STSong", "SimSun", "Times New Roman", serif;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(20px, 3vw, 56px);
+  padding-right: var(--card-gutter);
+  background: #252323;
+  color: #f6f0df;
+  text-decoration: none;
+}
+
+.next-film-art {
+  display: block;
+  position: relative;
+  height: clamp(200px, 23vw, 330px);
+  overflow: hidden;
+  mask-image: linear-gradient(to right, black 75%, transparent);
+}
+
+.next-film-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 35%;
+}
+
+.next-film-art .next-film-cast {
+  position: absolute;
+  inset: 0;
+  object-fit: contain;
+  object-position: 36% bottom;
+}
+
+.next-film-copy { display: grid; gap: 10px; }
+.next-film-label { color: #d8c19a; font: 500 12px/1.5 var(--card-ui); letter-spacing: .15em; }
+.next-film-copy strong { font: 500 clamp(26px, 3.2vw, 48px)/1.4 var(--card-serif); }
+.next-film-type { color: #d3cbc0; font: 13px/1.5 var(--card-ui); }
+.next-film-arrow { font-size: clamp(24px, 3vw, 40px); }
+.portfolio-next-film:is(:hover, :focus-visible) strong { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+.portfolio-next-film:focus-visible { outline: 3px solid #e7d3a9; outline-offset: -4px; }
+
+.next-film--mural {
+  position: relative;
+  isolation: isolate;
+  background: #281b16;
+}
+.next-film-backdrop {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 44%;
+  mask-image: linear-gradient(100deg, #000 10%, #000e 31%, #0007 52%, #0003 75%, #0002);
+}
+.next-film--mural .next-film-art { mask-image: none; }
+
+@media (max-width: 600px) {
+  .portfolio-next-film { grid-template-columns: 1fr auto; gap: 0; padding: 0 0 26px; }
+  .next-film-art { grid-column: 1 / -1; height: auto; aspect-ratio: 2.4; mask-image: linear-gradient(to bottom, black 75%, transparent); }
+  .next-film-copy { gap: 5px; padding: 8px var(--card-gutter) 0; }
+  .next-film-arrow { margin-right: var(--card-gutter); }
+  .next-film-backdrop { mask-image: linear-gradient(165deg, #000 6%, #000d 36%, #0005 69%, #0002); }
+  .next-film--mural .next-film-art { mask-image: linear-gradient(to bottom, #000 78%, transparent); }
+}

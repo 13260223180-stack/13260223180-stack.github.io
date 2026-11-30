@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="352" height="128" viewBox="0 0 352 128"
+     role="img" aria-labelledby="guide-title guide-description" lang="zh-CN">
+  <title id="guide-title">天映合成参数</title>
+  <desc id="guide-description">B 层等比缩放至原景的约 70–75%。近端不透明度为 75%，沿天空向天际线渐隐至 0%。</desc>
+  <defs>
+    <clipPath id="field"><circle cx="61" cy="64" r="41"/></clipPath>
+    <linearGradient id="echo" x1="0" y1="22" x2="0" y2="65" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#087ba4" stop-opacity=".75"/>
+      <stop offset="1" stop-color="#087ba4" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- The profile above the horizon dissolves; its ground counterpart stays solid. -->
+  <g clip-path="url(#field)">
+    <path fill="url(#echo)" d="M17 21h88v19h-7v4h-8v-9h-6v18h-6v-7h-9v13h-7V37h-5v8h-8v8h-6V38h-7v8h-8v-4H17z"/>
+    <path fill="#087ba4" fill-opacity=".17" d="M17 89h11v-6h8v8h7V76h6v8h8v8h5V70h7v14h9v-8h6v19h6V85h8v5h7v21H17z"/>
+    <path d="M18 65h86" fill="none" stroke="#076786" stroke-width=".85" stroke-dasharray="2 3"/>
+  </g>
+
+  <g fill="none">
+    <circle cx="61" cy="64" r="41" stroke="#14728f" stroke-width=".9"/>
+    <circle cx="61" cy="64" r="29.8" stroke="#14728f" stroke-opacity=".55" stroke-width=".7"/>
+    <g stroke="#076786" stroke-width="1">
+      <path d="M61 15v8m0 82v8M12 64h8m82 0h8M26.4 29.4l4 4m61.2 61.2 4 4M26.4 98.6l4-4m61.2-61.2 4-4"/>
+    </g>
+    <path d="M33.6 33.5A41 41 0 0 1 57 23.2" stroke="#087ba4" stroke-width="2.1"/>
+    <g stroke="#076786" stroke-width=".9" stroke-linejoin="round">
+      <path d="M61 64 120 22h23m-82 42h82m-82 0 59 42h23"/>
+    </g>
+  </g>
+  <g fill="#087ba4">
+    <circle cx="61" cy="64" r="2.7"/>
+    <rect x="141" y="20" width="4" height="4"/>
+    <circle cx="143" cy="64" r="2"/>
+    <circle cx="143" cy="106" r="2"/>
+  </g>
+  <g fill="#075b7c" font-family="'Microsoft YaHei UI','PingFang SC','Noto Sans CJK SC',sans-serif" font-size="14">
+    <text x="153" y="27">B 层等比缩放</text>
+    <text x="153" y="69">近端不透明度</text>
+    <text x="153" y="111">天际线不透明度</text>
+  </g>
+  <g fill="#064760" text-anchor="end" font-family="Consolas,'SFMono-Regular',monospace" font-size="17">
+    <text x="348" y="27">≈70–75%</text>
+    <text x="348" y="69">75%</text>
+    <text x="348" y="111">0%</text>
+  </g>
+</svg>

@@ -1,0 +1,143 @@
+/* The carriers share a camera, but the dot matrix, scale and glass rim
+   each occupy a different plane between the chassis and the main display. */
+.dial-stack {
+  position:absolute;
+  inset:-36% -4%;
+  transform-style:preserve-3d;
+  pointer-events:none;
+  --dots-depth:-72px;
+  --scale-depth:4px;
+  --bezel-depth:74px;
+}
+.dial-sheet {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  display:block;
+}
+.dial-dots { opacity:.82; transform:translate3d(1.4%, .4%, var(--dots-depth)) rotateY(3deg); }
+.dial-graduations { opacity:.90; transform:translate3d(0, -.7%, var(--scale-depth)) rotateX(-3deg); }
+.dial-bezel { opacity:.84; transform:translate3d(-.65%, -.65%, var(--bezel-depth)) rotateY(-3deg); }
+
+/* A cutaway at the shoulder of the dial exposes three smaller glass plates. */
+.optical-assembly {
+  --aperture: clamp(86px, 9vw, 150px);
+  --facet-size: calc(var(--aperture) * .30);
+  --rear-z: -72px;
+  --middle-z: 4px;
+  --prism-z: 25px;
+  --near-z: 76px;
+  position: absolute;
+  left: 25%;
+  top: 15%;
+  width: var(--aperture);
+  height: var(--aperture);
+  transform: translate(-50%, -50%) rotateZ(-12deg);
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+.lens-plate {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid #83bcf66b;
+  background:
+    radial-gradient(ellipse at 30% 16%, #d7f0ff14, transparent 58%),
+    linear-gradient(148deg, #bccddc11, transparent 49%, #6cacf013);
+  box-shadow: inset 0 0 13px #e0f2ff0a;
+}
+
+.lens-plate::before,
+.lens-plate::after {
+  content: "";
+  position: absolute;
+  border-radius: inherit;
+}
+
+.lens-plate::before {
+  inset: -2px;
+  background: conic-gradient(from var(--shine, 20deg),
+    #aedcff 0deg, #9acfff81 42deg, transparent 65deg 151deg,
+    #69adffaa 168deg, #c8eaff 192deg, transparent 227deg 360deg);
+  mask-image: radial-gradient(closest-side, transparent calc(100% - 2px), black calc(100% - 1.4px));
+}
+
+.lens-plate::after {
+  inset: 6%;
+  border: 1px solid #8dbdf348;
+  border-top-color: #b7ddfa8a;
+  border-bottom-color: transparent;
+}
+
+.lens-plate--rear {
+  --shine: 145deg;
+  transform: translate3d(27%, -31%, var(--rear-z)) rotate3d(.3, 1, 0, 28deg);
+  filter: blur(.6px);
+  opacity: .63;
+}
+.lens-plate--mid {
+  --shine: 84deg;
+  transform: translate3d(2%, -4%, var(--middle-z)) rotate3d(.3, 1, 0, 32deg);
+  opacity: .76;
+}
+.lens-plate--near {
+  transform: translate3d(-19%, 22%, var(--near-z)) rotate3d(.3, 1, 0, 36deg);
+}
+.lens-plate--near::before {
+  background:conic-gradient(from 33deg, #a5d2ff 0deg, transparent 84deg 173deg,
+    #ff841eb0 188deg, #ffb469c4 202deg, transparent 224deg 360deg);
+}
+
+.optical-prism {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--facet-size);
+  height: var(--facet-size);
+  transform-style: preserve-3d;
+  transform: translate3d(-50%, -50%, var(--prism-z)) rotateX(-22deg) rotateY(39deg) rotateZ(7deg);
+}
+.facet {
+  position: absolute;
+  inset: 0;
+  border: 1px solid #91bff09c;
+  background:
+    linear-gradient(135deg, transparent 48.5%, #c3e2ff5c 50%, transparent 51.5%),
+    linear-gradient(145deg, #a3bacb24 50%, #69adff25 50%);
+}
+.facet--front  {
+  background:linear-gradient(136deg,#c0e0ff7a,#689aca30 46%,#15293b3b 47%);
+  transform:translateZ(calc(var(--facet-size) / 2));
+}
+.facet--back   { transform: rotateY(180deg) translateZ(calc(var(--facet-size) / 2)); }
+.facet--left   { transform: rotateY(-90deg) translateZ(calc(var(--facet-size) / 2)); }
+.facet--right  { transform: rotateY(90deg) translateZ(calc(var(--facet-size) / 2)); }
+.facet--top    { transform: rotateX(90deg) translateZ(calc(var(--facet-size) / 2)); }
+.facet--bottom { transform: rotateX(-90deg) translateZ(calc(var(--facet-size) / 2)); }
+
+@media (min-width: 621px) and (max-width: 950px) {
+  .dial-stack { --dots-depth:-58px; --bezel-depth:54px; }
+  .optical-assembly { --rear-z:-65px; --near-z:69px; left:22%; top:12%; }
+}
+
+@media (max-width: 620px) {
+  .dial-stack { --dots-depth:-32px; --scale-depth:0px; --bezel-depth:29px; }
+  .optical-assembly {
+    --aperture: clamp(49px, 14vw, 76px);
+    --rear-z: -27px;
+    --middle-z: 2px;
+    --prism-z: 12px;
+    --near-z: 29px;
+    left: 48%;
+    top: 6%;
+  }
+  .lens-plate--rear {
+    transform:translate3d(23%, -22%, var(--rear-z)) rotate3d(.3, 1, 0, 28deg);
+    filter:blur(.4px);
+  }
+  .lens-plate--near {
+    transform: translate3d(-13%, 13%, var(--near-z)) rotate3d(.3, 1, 0, 36deg);
+  }
+}

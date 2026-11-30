@@ -1,0 +1,17 @@
+Family: UnifrakturMaguntia
+Style: Book / Regular
+Local website alias: Drama Blackletter
+Local file: DramaBlackletter-Regular.ttf
+
+Official Google Fonts repository:
+https://github.com/google/fonts/tree/main/ofl/unifrakturmaguntia
+
+Original font file:
+https://raw.githubusercontent.com/google/fonts/main/ofl/unifrakturmaguntia/UnifrakturMaguntia-Book.ttf
+
+Original licence:
+https://raw.githubusercontent.com/google/fonts/main/ofl/unifrakturmaguntia/OFL.txt
+
+Licence: SIL Open Font License 1.1; see DramaBlackletter-OFL.txt.
+The binary is unchanged; the local filename is an implementation alias.
+Downloaded 2026-11-07 for the Holy Twins, Bloody Sins portfolio project.

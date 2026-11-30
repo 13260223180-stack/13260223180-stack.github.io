@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#eaf1f5">
+  <title>时间差 ΔT · 电影作品集</title><meta name="description" content="观看 AI 微电影《时间差》的一分钟混剪与完整正片，从五个场景了解天映设定、双层合成和全流程制作。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23eaf2f7'/%3E%3Cpath d='M5 46L19 15l14 31zm26-29h26m-13 0v30' stroke='%23193248' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./atlas.css"><link rel="stylesheet" href="./film.css?v=2d845633">
+  <script src="./atlas.js" defer></script><script src="./vendor/hls-js-1.7.4/hls.light.min.js" defer></script><script src="./film.js?v=3b15cde8" defer></script>
+  <link rel="stylesheet" href="./content-guides.css?v=a96ea820">
+  <link rel="stylesheet" href="./process-guides.css?v=2460b39f">
+  <link rel="stylesheet" href="./portfolio-nav.css">
+  <link rel="stylesheet" href="/assets/next-project-card.css">
+</head><body>
+<a class="skip-link" href="#screening">跳至放映</a>
+<header class="atlas-nav-shell"><div class="atlas-nav-bar">
+  <div class="portfolio-trail"><a class="portfolio-back" href="/#works"><span aria-hidden="true">←</span> 返回作品集</a><a class="film-brand" href="#screening" aria-label="时间差，回到片头"><b>ΔT</b><i aria-hidden="true"></i>时间差</a></div>
+  <button type="button" id="nav-toggle" aria-expanded="false" aria-controls="section-navigation"><span>章节</span><i aria-hidden="true"></i></button>
+  <nav id="section-navigation" aria-label="作品集章节"><a href="#screening" aria-current="location">放映</a><a href="#synopsis">作品简介</a><a href="#ideas">创作想法</a><a href="#scenes">关键场景</a><a href="#visual">视觉设计</a><a href="#process">制作流程</a><a href="#specs">技术规格</a><a href="#ending">尾声</a></nav>
+</div><div class="atlas-read-line" hidden aria-hidden="true"></div></header>
+<main id="film">
+<section id="screening" class="screening film-section" aria-labelledby="title">
+  <figure class="screen" aria-label="旷野银幕上的《时间差》混剪">
+    <div class="stage-mount"><div class="stage-window" id="projection"><div class="stage-crop"><div class="stage-world">
+      <img class="stage-base" src="./film-media/stage-base.webp" width="1894" height="830" alt="蓝色旷野上的露天放映装置，中央银幕朝远处倾斜，两侧是较小的云景屏幕。" fetchpriority="high">
+      <svg class="stage-lettering" viewBox="0 0 1894 830" aria-hidden="true" focusable="false">
+        <defs>
+          <filter id="stage-soft-edge" x="-20%" y="-50%" width="140%" height="200%">
+            <feGaussianBlur stdDeviation="2"/>
+          </filter>
+          <mask id="stage-sky-type" maskUnits="userSpaceOnUse" x="16" y="20" width="210" height="65">
+            <rect x="20" y="24" width="200" height="52" rx="2" fill="white" filter="url(#stage-soft-edge)"/>
+          </mask>
+        </defs>
+        <g mask="url(#stage-sky-type)">
+          <rect x="16" y="20" width="210" height="65" fill="#e2e9f5"/>
+          <image href="./film-media/stage-base.webp" y="-65" width="1894" height="830"/>
+        </g>
+      </svg>
+      <div class="stage-plane">
+        <video id="trailer" muted loop playsinline controls preload="metadata" poster="./film-media/poster.jpg" aria-label="《时间差》一分钟混剪"><source src="./film-media/trailer.mp4" type="video/mp4"></video>
+        <img class="stage-overlay" src="./film-media/stage-overlay.png" alt="" aria-hidden="true">
+        <button hidden type="button" class="screen-surface" aria-label="播放混剪" aria-describedby="screen-help" aria-keyshortcuts="Shift+Enter"></button>
+      </div>
+      <img class="stage-foreground" src="./film-media/stage-foreground.webp" alt="" aria-hidden="true">
+      <span class="stage-feature-hint" aria-hidden="true">
+        <svg class="stage-cursor" viewBox="0 0 24 24" focusable="false">
+          <path d="M4 2v18l4.6-4.3 3.3 6.2 3.1-1.7-3.3-6.1 6.9-.7z" transform="rotate(-90 12 12)"
+            fill="currentColor" stroke="#748da1" stroke-width="1" stroke-linejoin="round"/>
+        </svg>
+        <span>双击</span>
+      </span>
+    </div>
+    <div class="stage-inscriptions" aria-hidden="true">
+      <i class="stage-ink-nw"></i><i class="stage-ink-ne"></i>
+      <i class="stage-ink-west"></i><i class="stage-ink-east"></i>
+      <i class="stage-ink-sw"></i><i class="stage-ink-se"></i>
+      <i class="stage-ink-rule"></i><i class="stage-ink-title"></i>
+    </div></div></div></div>
+    <figcaption>
+      <span class="sr-only" id="screen-help">单击银幕暂停或播放混剪。双击、轻点两下或按 Shift + Enter 观看正片。</span>
+      <noscript><a href="./film-media/feature/index.m3u8">观看《时间差》正片</a></noscript>
+      <p class="film-error" hidden>混剪暂未能播放。<a href="./film-media/trailer.mp4">打开混剪</a></p>
+    </figcaption>
+  </figure>
+  <div class="hero-notes">
+    <div class="film-heading"><h1 id="title">时间差 <span lang="en">ΔT</span></h1>
+      <p class="genre">AI 微电影 <i>/</i> 科幻 <i>/</i> 现实向</p>
+    </div>
+    <p class="premise">如果抬起头，就能看见脚下这片土地上曾经发生、或即将发生的事，我们会怎样生活？</p>
+  </div>
+</section>
+<section id="synopsis" class="film-section editorial" aria-labelledby="synopsis-title"><header class="section-label"><h2 id="synopsis-title">作品简介</h2></header><div class="reading"><p>城市、街道和人群倒悬在天空，像脚下这片土地在另一段时间里的回声。人们把它叫作“天映”。起初，大家仰头看热闹，后来，有人从人群里认出了亲人，有人试着验证它的规律，还有人想从中看见未来。</p>
+<p>天上与地面的时间差不断缩小。原本随意的一瞥渐渐变得沉重。看见自己即将做的事之后，人们开始分不清，此刻的每一个动作，究竟是自己的选择，还是在重复一个已经被看见的结果。</p>
+<p>最后，父亲和 Noah 一起走向公交车。明天还要不要上学？天空给不出答案。重新拥有一个说不准的明天，竟然让人松了一口气。</p></div></section>
+<section id="ideas" class="film-section" aria-labelledby="ideas-title"><header class="section-label"><h2 id="ideas-title">创作想法</h2></header>
+  <div class="idea-grid"><article><h3>人与时间的关系</h3><p>过去令人怀念，因为它有了结局。未来令人不安，因为它仍然敞开。</p></article><article><h3>看见之后的选择</h3><p>为了避开一个结果所做的努力，会不会恰恰成为它发生的原因？</p></article><article><h3>普通人的高度</h3><p>科学家测量两个世界相隔多久。广场上，祖母举起望远镜，只想再看丈夫走过平常的一天。</p></article></div>
+</section>
+<section id="scenes" class="film-section" aria-labelledby="scenes-title"><header class="section-label"><h2 id="scenes-title">关键场景</h2></header>
+    <div class="scene-grid">
+      <article class="scene">
+        <div class="still-mount"><button class="scene-open" type="button" data-scene="0" aria-label="放大剧照：广场重逢"><img loading="lazy" width="1280" height="720" src="./film-media/scene-reunion.jpg" alt="巴黎广场，父亲指向天空，女儿回头望向他。"><span aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" focusable="false"><use href="../../assets/expand.svg#expand"></use></svg></span></button></div>
+        <h3>广场重逢</h3><p>女儿认出父亲年轻时的模样。祖母举起望远镜，再看丈夫走过平常的一天。玩笑声里也藏着遗憾。</p>
+      </article>
+      <article class="scene">
+        <div class="still-mount"><button class="scene-open" type="button" data-scene="1" aria-label="放大剧照：街头小实验"><img loading="lazy" width="1280" height="720" src="./film-media/scene-test.jpg" alt="优衣对着朋友的手机做鬼脸，画面角标显示十秒时间差。"><span aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" focusable="false"><use href="../../assets/expand.svg#expand"></use></svg></span></button></div>
+        <h3>街头小实验</h3><p>优衣和朋友举手、做鬼脸，试着分清天上和地下谁先谁后。父子俩也盯住天上的自己，故意做出不同的动作。</p>
+      </article>
+      <article class="scene">
+        <div class="still-mount"><button class="scene-open" type="button" data-scene="2" aria-label="放大剧照：咖啡店"><img loading="lazy" width="1280" height="720" src="./film-media/scene-cafe.jpg" alt="咖啡店里，顾客的手机和服务员放下的杯子在同一镜头中。"><span aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" focusable="false"><use href="../../assets/expand.svg#expand"></use></svg></span></button></div>
+        <h3>咖啡店</h3><p>从直播里看见失误后，顾客和服务员一起护住咖啡、定好闹钟。杯子躲过了桌沿，走道里的背包却带来另一场碰撞。</p>
+      </article>
+      <article class="scene">
+        <div class="still-mount"><button class="scene-open" type="button" data-scene="3" aria-label="放大剧照：路口骑手"><img loading="lazy" width="1280" height="720" src="./film-media/scene-rider.jpg" alt="骑手在路口转动车头，天空中倒悬着另一条街道。"><span aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" focusable="false"><use href="../../assets/expand.svg#expand"></use></svg></span></button></div>
+        <h3>路口骑手</h3><p>骑手来到路口，拐向另一个方向。一个转弯，把关于选择的问题留在了街上。</p>
+      </article>
+      <article class="scene">
+        <div class="still-mount"><button class="scene-open" type="button" data-scene="4" aria-label="放大剧照：走向公交车"><img loading="lazy" width="1280" height="720" src="./film-media/scene-bus.jpg" alt="父亲与背着书包的 Noah 走向到站的公交车。"><span aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" focusable="false"><use href="../../assets/expand.svg#expand"></use></svg></span></button></div>
+        <h3>走向公交车</h3><p>父子俩走向公交车，谈起明天还要不要上学。Noah 的小小期待让生活重新有了悬念。</p>
+      </article>
+    </div>
+</section>
+<section id="visual" class="film-section" aria-labelledby="visual-title"><header class="section-label spread"><h2 id="visual-title">视觉设计</h2><p>从凝视奇观，到凝视面孔。</p></header>
+  <figure class="comparison"><div class="compare-frame"><img src="./film-media/compare-b.webp" loading="lazy" width="1280" height="720" alt="加入天映后，巴黎街区倒悬在树梢后方。">
+    <img class="before" src="./film-media/compare-a.webp" loading="lazy" width="1280" height="720" alt="同一镜位的原始 A 层，街道上方是自然天空。"><div class="divider" aria-hidden="true">
+      <svg width="48" height="100%" class="divider-outline" focusable="false">
+        <defs>
+          <clipPath id="divider-clip" clipPathUnits="userSpaceOnUse"><path id="divider-contour"/></clipPath>
+          <linearGradient id="divider-sheen" x1="0%" y1="0%" x2="100%" y2="76%">
+            <stop stop-color="#eaf8ff" stop-opacity=".66"/>
+            <stop offset=".47" stop-color="#f3fbff" stop-opacity=".88"/>
+            <stop offset=".66" stop-color="#7298ac" stop-opacity=".68"/>
+            <stop offset="1" stop-color="#d4ecfa" stop-opacity=".5"/>
+          </linearGradient>
+        </defs>
+        <use href="#divider-contour" fill="none" stroke="url(#divider-sheen)" stroke-width=".9"/>
+      </svg>
+      <svg class="divider-arrow" viewBox="0 0 26 16" width="24" height="16" focusable="false">
+        <defs>
+          <path id="divider-arrow-cut" d="M1.6 8 7.45 2.65V6.45h11.1v-3.8L24.4 8l-5.85 5.35v-3.8H7.45v3.8Z"/>
+          <linearGradient id="divider-arrow-depth" x2="0%" y2="100%">
+            <stop stop-color="#9dbdce"/><stop offset="1" stop-color="#d7effa"/>
+          </linearGradient>
+          <filter id="divider-inner-shadow" x="-15%" y="-30%" width="130%" height="160%">
+            <feGaussianBlur in="SourceAlpha" stdDeviation=".45" result="soft"/>
+            <feOffset in="soft" dx=".2" dy=".9" result="offset"/>
+            <feComposite in="SourceAlpha" in2="offset" operator="out" result="inside"/>
+            <feFlood flood-color="#4b7287" flood-opacity=".7"/>
+            <feComposite in2="inside" operator="in"/>
+            <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode/></feMerge>
+          </filter>
+        </defs>
+        <use href="#divider-arrow-cut" transform="translate(0 .75)" fill="#f4fcff" fill-opacity=".63"/>
+        <use href="#divider-arrow-cut" fill="url(#divider-arrow-depth)" fill-opacity=".88" filter="url(#divider-inner-shadow)"/>
+      </svg>
+    </div>
+    <input id="comparison-slider" type="range" min="0" max="100" value="47" aria-label="拖动对照巴黎原始街景与天映合成" aria-valuetext="原景占 47%"></div>
+    <figcaption><span><b>A</b> 地面原景</span><span>天映合成 <b>A+B</b></span></figcaption>
+  </figure>
+  <div id="echo-guide" class="echo-callout"><img src="./film-media/echo-guide.svg?v=c81568d3" width="352" height="128" loading="lazy" alt="B 层缩放约 70–75%，近端不透明度为 75%，向天际线渐隐至 0%。"><article><h3>天映合成标准</h3><p>B 层沿用原景别，缩放至约 70–75%。最近处的不透明度为 75%，向天际线逐渐降至 0。叠加天空色，铺满天空的左右边界，横向保持完整。</p></article></div>
+  <div class="visual-notes"><article><h3>空间与景别</h3><p>天空的街区与地面的道路、建筑、地标一一对应。树木、人物与栏杆遮住倒悬的街区，让异象有了远近。</p><p>远景交代两个世界的尺度。直播屏幕与望远镜把视线收窄，让人看清一张脸、一个动作。</p></article>
+    
+    <article><h3>地平线与倒影</h3><p>片名、时间角标、倒计时、归零与“数月后”都用代码动画制作。地平线既分开天空与地面，也把两个时间里的动作连在一起。</p></article></div>
+</section>
+<section id="process" class="film-section" aria-labelledby="process-title"><header class="section-label"><h2 id="process-title">我的全流程</h2></header>
+    <div class="process-list" role="list" aria-label="七个制作环节">
+        <article class="step" role="listitem"><figure><img width="640" height="360" loading="lazy" src="./film-media/process-01.webp" alt="透视分析"><figcaption>透视分析</figcaption></figure><div class="step-copy"><div class="step-heading"><span>01</span><h3>定调</h3></div><p>从普通人的视角确定影片的温度，排定场景顺序，写下统一的天映标准。</p><small>创作笔记 · 设定</small></div></article>
+        <article class="step" role="listitem"><figure><img width="640" height="360" loading="lazy" src="./film-media/process-02.webp" alt="咖啡店 · 场景设计与站位白模"><figcaption>咖啡店 · 场景设计与站位白模</figcaption></figure><div class="step-copy"><div class="step-heading"><span>02</span><h3>美术</h3></div><p>对齐地面和天空的地标，检查树木、栏杆和人物的遮挡。片名和角标沿用地平线与倒影的图形。</p><small>白膜参考</small></div></article>
+        <article class="step" role="listitem"><figure><img width="640" height="360" loading="lazy" src="./film-media/process-03.webp" alt="生成镜头 · 背包与托盘"><figcaption>生成镜头 · 背包与托盘</figcaption></figure><div class="step-copy"><div class="step-heading"><span>03</span><h3>素材</h3></div><p>逐镜编写、审核提示词。筛选可用镜头，超分后回填工程。</p><small>Seedance 2.5 · 超分</small></div></article>
+        <article class="step" role="listitem"><figure><img width="640" height="360" loading="lazy" src="./film-media/process-04.webp" alt="巴黎首镜 · 前景遮挡蒙版"><figcaption>巴黎首镜 · 前景遮挡蒙版</figcaption></figure><div class="step-copy"><div class="step-heading"><span>04</span><h3>合成</h3></div><p>逐镜稳定画面、抠像、制作天空遮罩，再调整渐隐和天空色。返修闪烁、晃动，统一天映景深。</p><small>After Effects</small></div></article>
+        <article class="step" role="listitem"><figure><img width="640" height="360" loading="lazy" src="./film-media/process-05.webp" alt="动作、帧数逐镜确认"><figcaption>动作、帧数逐镜确认</figcaption></figure><div class="step-copy"><div class="step-heading"><span>05</span><h3>剪辑</h3></div><p>定切点，分段调色和调整响度，制作双语字幕。整理 AE 工程和 Premiere XML，保留可接手的时间线。</p><small>Premiere · After Effects</small></div></article>
+        <article class="step" role="listitem"><figure><img width="640" height="360" loading="lazy" src="./film-media/process-06.webp" alt="ΔT 片名动画与音效波形"><figcaption>ΔT 片名动画与音效波形</figcaption></figure><div class="step-copy"><div class="step-heading"><span>06</span><h3>声音与包装</h3></div><p>为每场戏铺设临时配乐、环境底噪和动作音效。把片名、时间角标、倒计时和归零动画放进时间线。</p><small>音频编辑 · 代码动画</small></div></article>
+        <article class="step" role="listitem"><figure><img width="640" height="360" loading="lazy" src="./film-media/process-07.webp" alt="重复返修"><figcaption>重复返修</figcaption></figure><div class="step-copy"><div class="step-heading"><span>07</span><h3>迭代</h3></div><p>按每轮修改意见返修镜头，核对画面、字幕与音画同步，确保画面合理。</p><small>修改记录 · 版本备份</small></div></article>
+    </div>
+</section>
+<section id="specs" class="film-section editorial" aria-labelledby="specs-title"><header class="section-label"><h2 id="specs-title">技术规格</h2></header><dl class="specs">
+<div><dt>正片母版</dt><dd>2560 × 1440 <i>/</i> 30 fps</dd></div>
+<div><dt>成片时长</dt><dd>14 分 21 秒</dd></div>
+<div><dt>镜头数</dt><dd>115 个主线摄影镜头（按分镜统计）</dd></div>
+<div><dt>制作工具</dt><dd>AI 视频生成、Blender、After Effects、Premiere Pro、Python、FFmpeg 与超分工具</dd></div>
+</dl></section>
+<section id="ending" class="film-section ending" aria-labelledby="ending-title"><div class="ending-inner"><header class="section-label"><h2 id="ending-title">尾声</h2></header><blockquote>当天空再也给不出答案，<br>人们终于可以把目光放回彼此身上，<br>继续往前走。</blockquote>
+  <footer><span>ΔT <i>/</i> 时间差</span><nav class="portfolio-footer-links" aria-label="作品导航"><a href="#screening">返回片头 ↑</a><a href="/#works">返回作品集</a></nav></footer></div></section>
+<nav aria-label="下一个作品">
+  <a class="portfolio-next-film" href="/projects/fairy-tale-by-me">
+    <span class="next-film-art"><img src="/assets/projects/fairy-tale-by-me/cover-blue-apple.webp" width="1100" height="617" loading="lazy" alt=""></span>
+    <span class="next-film-copy">
+      <span class="next-film-label">下一个项目</span>
+      <strong>童话，由我续写</strong>
+      <span class="next-film-type">AIGC 香水概念广告</span>
+    </span>
+    <span class="next-film-arrow" aria-hidden="true">→</span>
+  </a>
+</nav>
+</main>
+<dialog id="feature-dialog" aria-labelledby="feature-title">
+  <div class="feature-heading"><h2 id="feature-title">时间差 <span>正片</span></h2><button type="button" id="close-feature" aria-label="关闭正片">×</button></div>
+  <video id="feature-player" data-playlist="./film-media/feature/index.m3u8" controls playsinline preload="none" aria-label="《时间差》完整影片"></video>
+  <p id="feature-error" hidden role="alert">正片暂未能加载。<button id="retry-feature" type="button">重新播放</button></p>
+</dialog>
+<dialog id="still-dialog" aria-labelledby="still-title"><div class="lightbox"><div class="lightbox-head"><button type="button" id="close-still" aria-label="关闭剧照">×</button></div><img id="still-image" src="./film-media/scene-reunion.jpg" loading="lazy" alt="广场重逢剧照"><div class="lightbox-foot"><div aria-live="polite"><h2 id="still-title"></h2><p id="still-description"></p></div><div class="lightbox-arrows"><button type="button" data-still="-1" aria-label="上一张剧照">←</button><button type="button" data-still="1" aria-label="下一张剧照">→</button></div></div></div></dialog>
+</body></html>
+

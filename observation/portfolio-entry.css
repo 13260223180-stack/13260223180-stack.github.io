@@ -1,0 +1,43 @@
+html, body {
+  overflow: clip;
+}
+
+:root {
+  background: linear-gradient(#0b0908, #060708 34px, #060708 calc(100% - 34px), #191511);
+}
+
+body {
+  background: transparent;
+}
+
+#workspace {
+  width: min(1180px, 92%);
+  height: 100svh;
+  padding-block: clamp(18px, 2.6vw, 36px);
+  justify-content: start;
+}
+
+.film-heading {
+  justify-content: flex-end;
+}
+
+.project-entry {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.project-entry:focus-visible {
+  outline-offset: 3px;
+}
+
+.stage {
+  flex: 1;
+  height: auto;
+  min-height: 0;
+}
+
+@media (max-width: 620px) {
+  .entry-action { white-space: nowrap; }
+}

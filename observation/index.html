@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#060708"><title>ΔT 时间差 · 项目入口</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 5 28 26H4Z' fill='none' stroke='%23ff9748' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="observation.css">
+  <link rel="stylesheet" href="satellites.css">
+  <link rel="stylesheet" href="optics.css">
+  <link rel="stylesheet" href="portfolio-entry.css">
+  <script defer src="signals.js"></script><script defer src="observation.js"></script>
+</head>
+<body>
+<main id="workspace" class="wrap">
+  <header class="film-heading">
+    <p>AI 科幻短片 <span aria-hidden="true">/</span> <time datetime="PT14M21S">14:21</time></p>
+  </header>
+  <a href="../films/time-difference/index.html#screening" target="_top" class="project-entry" aria-label="进入《时间差》项目">
+  <section class="stage" aria-label="街道双层影像透视观测装置">
+    <div class="haze" aria-hidden="true">
+      <div class="rear-field" lang="en">
+        <div class="rear-screen rear-screen--left"><span>Phase offset</span></div>
+        <div class="rear-screen rear-screen--upper"><span>Sky return</span></div>
+        <div class="rear-screen rear-screen--right"><span>Field sync</span></div>
+      </div>
+      <div class="distant-rig">
+        <i class="ghost-panel ghost-panel--left"></i>
+        <i class="ghost-panel ghost-panel--upper"></i>
+        <i class="ghost-panel ghost-panel--lower"></i>
+        <i class="ghost-hoop"></i>
+        <i class="ghost-prism"></i>
+      </div>
+    </div>
+    <div class="deck">
+      <div class="field">
+        <div class="field-label" lang="en">ΔT <span>/ PHASE FIELD</span></div><div class="plate-scale"></div>
+        <span class="field-code" id="field-id">NODE · TYO–03</span>
+      </div>
+      <div class="dial-stack" aria-hidden="true">
+        <canvas class="dial-sheet dial-dots" id="orbit"></canvas>
+        <canvas class="dial-sheet dial-graduations" id="dial-graduations"></canvas>
+        <canvas class="dial-sheet dial-bezel" id="dial-bezel"></canvas>
+      </div>
+      <div class="optical-assembly" aria-hidden="true">
+        <i class="lens-plate lens-plate--rear"></i>
+        <i class="lens-plate lens-plate--mid"></i>
+        <div class="optical-prism">
+          <i class="facet facet--front"></i><i class="facet facet--back"></i>
+          <i class="facet facet--left"></i><i class="facet facet--right"></i>
+          <i class="facet facet--top"></i><i class="facet facet--bottom"></i>
+        </div>
+        <i class="lens-plate lens-plate--near"></i>
+      </div>
+      <section class="pane sampling" lang="en">
+        <h2>Sampling</h2>
+        <div class="readings">
+          <div><span>Rate</span><strong>24<small> FPS</small></strong></div>
+          <div><span>Frame</span><strong id="frame">000</strong></div>
+        </div>
+        <div class="ruler"></div>
+      </section>
+      <section class="pane density" lang="en" aria-label="Street footage luminance histogram">
+        <h2>Histogram</h2>
+        <canvas id="hist" role="img" aria-label="Luminance distribution of the original street footage"></canvas>
+      </section>
+      <section class="pane wave-module" lang="en">
+        <h2>Luma profile</h2>
+        <canvas id="wave" role="img" aria-label="Luminance across the original and composited frames"></canvas>
+        <div class="scale"><span>Source ━</span><span>Composite ┄</span><b>0 – 100%</b></div>
+      </section>
+      <i class="glass-screen slit" aria-hidden="true"></i>
+      <i class="glass-screen mesh" aria-hidden="true"></i>
+      <i class="glass-screen iris" aria-hidden="true"></i>
+      <i class="glass-screen rake" aria-hidden="true"></i>
+      <i class="satellite-shard shard-aperture" aria-hidden="true"></i>
+      <i class="satellite-shard shard-ribbon" aria-hidden="true"></i>
+      <i class="satellite-shard shard-grid" aria-hidden="true"></i>
+      <i class="satellite-shard shard-edge" aria-hidden="true"></i>
+      <div class="front-monitor" role="group" aria-label="街道天映合成主屏">
+        <div class="monitor-head"><span class="lamp"></span><strong>街道观测</strong><span class="mhead-en">STREET FEED</span><span class="station-code">TYO–03</span></div>
+        <div class="viewport">
+          <video id="composite" poster="media/shibuya-composite.jpg" preload="none" muted playsinline disablepictureinpicture aria-label="倒悬城市映入街道天空的原片合成镜头"></video>
+        </div>
+        <div class="monitor-foot"><span>天映合成</span><i></i><span id="shot-label">A03_S01</span></div>
+      </div>
+    </div>
+  </section>
+  <div class="entry-foot">
+    <div class="entry-shot"><span class="lamp" aria-hidden="true"></span><span id="location-name">涩谷路口</span><span id="location-en" lang="en">SHIBUYA, TOKYO</span></div>
+    <span class="entry-action">进入《时间差》</span>
+  </div>
+  </a>
+</main>
+</body></html>

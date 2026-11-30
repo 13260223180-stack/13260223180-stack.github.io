@@ -262,3 +262,10 @@ wideView.addEventListener("change", resetViewpoint);
 
 
 
+document.querySelector('.project-entry')?.addEventListener('click', event => {
+  if (window.parent === window || event.defaultPrevented || event.button !== 0 ||
+      event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  if (document.referrer && new URL(document.referrer).origin === location.origin) {
+    window.parent.dispatchEvent(new Event('project-film-leaving'));
+  }
+});

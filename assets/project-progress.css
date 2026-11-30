@@ -1,0 +1,33 @@
+.project-load-progress {
+  position: fixed;
+  z-index: 2147483647;
+  inset: 0 0 auto;
+  height: 3px;
+  pointer-events: none;
+  background: rgb(123 76 40 / 18%);
+  opacity: 1;
+}
+.project-load-progress::before {
+  content: "";
+  display: block;
+  height: 100%;
+  background: #ff9b50;
+  transform: scaleX(.12);
+  transform-origin: left;
+}
+.project-load-progress[data-phase="loading"]::before {
+  transform: scaleX(.91);
+  transition: transform 8s cubic-bezier(.14,.73,.18,1);
+}
+.project-load-progress[data-phase="done"]::before {
+  transform: scaleX(1);
+  transition: transform .16s ease-out;
+}
+.project-load-progress[data-phase="done"] {
+  opacity: 0;
+  transition: opacity .15s .16s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .project-load-progress[data-phase]::before { transform: scaleX(1); transition: none; }
+  .project-load-progress[data-phase="done"] { transition: none; }
+}
